@@ -16,6 +16,9 @@ function groupForUnit(unit: QuantityUnit): Record<string, number> | null {
 }
 
 export function convertQuantity(quantity: number, from: QuantityUnit, to: QuantityUnit): number | null {
+  if (!Number.isFinite(quantity)) {
+    throw new Error('数量必须为有限数值');
+  }
   if (quantity < 0) {
     throw new Error('数量不能为负数');
   }
@@ -31,7 +34,11 @@ export function convertQuantity(quantity: number, from: QuantityUnit, to: Quanti
     return null;
   }
 
-  return quantity * (fromGroup[from] / toGroup[to]);
+  const converted = quantity * (fromGroup[from] / toGroup[to]);
+  if (!Number.isFinite(converted)) {
+    throw new Error('换算结果超出有限数值范围');
+  }
+  return converted;
 }
 
 export function canConvertUnit(from: QuantityUnit, to: QuantityUnit): boolean {
