@@ -584,16 +584,7 @@ src/assets/mascot/empty-state.png
 
 ### 前端
 
-必须使用：
-
-```text
-Vue 3
-TypeScript
-Vite
-Vue Router
-Pinia
-ECharts
-```
+Google2 的生产入口是 `app/client/index.html`；`app/client/src/` 是兼容层。
 
 允许使用：
 
@@ -644,72 +635,6 @@ data/app.db
 - localStorage 作为业务数据库
 
 localStorage 只允许保存非关键 UI 偏好和临时会话状态。
-
----
-
-## 8. 推荐项目目录
-
-```text
-food-app/
-├─ app/
-│  ├─ client/
-│  │  ├─ src/
-│  │  │  ├─ assets/
-│  │  │  │  └─ mascot/
-│  │  │  ├─ components/
-│  │  │  ├─ composables/
-│  │  │  ├─ layouts/
-│  │  │  ├─ pages/
-│  │  │  ├─ router/
-│  │  │  ├─ services/
-│  │  │  ├─ stores/
-│  │  │  ├─ styles/
-│  │  │  ├─ types/
-│  │  │  ├─ utils/
-│  │  │  ├─ App.vue
-│  │  │  └─ main.ts
-│  │  ├─ index.html
-│  │  └─ vite.config.ts
-│  │
-│  ├─ server/
-│  │  ├─ src/
-│  │  │  ├─ config/
-│  │  │  ├─ db/
-│  │  │  ├─ modules/
-│  │  │  ├─ plugins/
-│  │  │  ├─ shared/
-│  │  │  ├─ app.ts
-│  │  │  └─ server.ts
-│  │  └─ prisma/
-│  │     ├─ migrations/
-│  │     └─ schema.prisma
-│  │
-│  └─ shared/
-│     └─ types/
-│
-├─ data/
-│  ├─ app.db
-│  ├─ uploads/
-│  ├─ backups/
-│  └─ app.pid
-├─ config/
-│  └─ config.json
-├─ docs/
-│  ├─ PRD.md
-│  └─ design/
-│     ├─ desktop-home-reference.png
-│     └─ mobile-home-reference.png
-├─ logs/
-├─ scripts/
-├─ tests/
-│  ├─ api/
-│  ├─ integration/
-│  └─ ui/
-├─ start.bat
-├─ stop.bat
-├─ README.md
-└─ agent.md
-```
 
 ---
 

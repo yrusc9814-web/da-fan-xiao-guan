@@ -40,4 +40,8 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      # node:test 门禁脚本不在 npm test（Vitest）范围内，必须在矩阵中显式执行：
+      # 隔离/正式存储校验 + 真实 Vite 构建物的离线入口产物检查。
+      - name: 离线隔离与生产产物门禁
+        run: node --test scripts/isolation-gate.test.mjs scripts/isolation-forward.test.mjs scripts/production-artifact.test.mjs
       - run: npm run build

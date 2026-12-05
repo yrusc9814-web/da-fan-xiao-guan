@@ -130,8 +130,6 @@ npm test
 
 前端构建输出到 `app/client/dist/`，后端输出到 `dist-server/`，生产构建不生成 sourcemap。
 
-质量门禁：GitHub CI 与 Windows 发行流程都会在 `npm run format:check`（即 `prettier --check .`）处失败即中止，因此提交前应保证被跟踪文件全部通过。历史上曾有一批已跟踪代码文件未通过 Prettier 检查，现已按 Prettier 输出对齐格式，干净克隆可直接通过该门禁。若在开发工作区执行，未跟踪的临时验收工件同样会被 `prettier --check .` 计入（`.prettierignore` 只排除 `node_modules`、构建产物、`data`、`runtime`、`docs`、`agent.md`、`package-lock.json` 与少量静态素材），本地失败清单可能多于被跟踪文件的实际问题；请以 `git status` 与 `git ls-files` 区分，并优先用显式路径格式化，避免 `--write .` 波及未跟踪文件。
-
 ## 生产构建与运行
 
 在仓库根目录安装依赖、生成 Prisma Client、迁移数据库后构建，并明确设置生产环境：
